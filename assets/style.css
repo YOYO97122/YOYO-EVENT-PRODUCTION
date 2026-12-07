@@ -51,8 +51,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1.05rem var(--f-display);letter-spacing:.02em}
 .logo__mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,transparent 4px),conic-gradient(from 0deg,#fff,#777,#fff,#777,#fff);box-shadow:0 0 18px rgba(255,255,255,.6);animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.logo__img{height:38px;width:auto;}
-.footer__logo{height:64px;width:auto;}
+.logo__img{height:50px;width:auto;}
+.footer__logo{height:120px;width:auto;}
 .nav__cta{display:none}
 .burger{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-content:center;gap:5px;cursor:pointer}
 .burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .2s}
