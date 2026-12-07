@@ -1,0 +1,11 @@
+SITE YOYO EVENT PRODUCTION — MODE D'EMPLOI
+
+1. Tout se modifie dans assets/config.js (nom, téléphone, WhatsApp, réseaux, prestations, matériel, galerie, avis, ville...).
+2. Photos : déposez vos fichiers dans images/ (hero, dj, prestations, materiel, evenements, galerie, about)
+   puis écrivez leur chemin dans config.js (ex : image: "images/prestations/dj.webp").
+   Formats conseillés : .webp ou .avif, 1920 px max (hero) / 1200 px (autres), moins de 300 Ko chacune.
+   Tant qu'un chemin est vide, un visuel lumineux de remplacement s'affiche.
+3. Avant la mise en ligne, remplacez https://www.example.com par votre vrai domaine dans :
+   config.js (siteUrl), index.html (canonical, og:url), robots.txt et sitemap.xml.
+4. Complétez : mentions légales (config.js > legal), lien Facebook, villes desservies, avis clients réels, modèles du matériel.
+5. Hébergement : n'importe quel hébergeur statique (Netlify, Vercel, Cloudflare Pages, OVH...). Déposez tout le dossier.
