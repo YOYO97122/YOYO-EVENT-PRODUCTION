@@ -150,7 +150,7 @@
 
     /* logo */
     if (CFG.logo) {
-      var lg = function (cls) { return '<img class="' + cls + '" src="' + esc(CFG.logo) + '" alt="' + esc(CFG.name) + '" width="900" height="561" decoding="async">'; };
+      var lg = function (cls) { return '<img class="' + cls + '" src="' + esc(CFG.logo) + '" alt="' + esc(CFG.name) + '" width="900" height="552" decoding="async">'; };
       $(".logo").innerHTML = lg("logo__img");
       $(".footer__brand").innerHTML = lg("footer__logo");
     }
