@@ -1,0 +1,113 @@
+/* ==========================================================
+   TEST — THÈME « LIQUID GLASS » (inspiré du design Apple)
+   Ce fichier s'ajoute par-dessus style.css.
+   Pour revenir au style d'origine : supprimer la ligne
+   <link rel="stylesheet" href="assets/liquid-glass.css"> dans index.html
+   ========================================================== */
+:root{
+  --lg-bg:rgba(255,255,255,.07);
+  --lg-bg-strong:rgba(255,255,255,.12);
+  --lg-edge:rgba(255,255,255,.22);
+  --lg-blur:blur(28px) saturate(180%);
+  --lg-shine:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.08);
+  --lg-drop:0 12px 40px -12px rgba(0,0,0,.6);
+  --r:28px;
+}
+
+/* ---------- Fond ambiant : des lueurs qui bougent derrière le verre ---------- */
+body{background:#030305}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(28% 32% at 18% 22%,rgba(120,140,255,.32),transparent 70%),
+    radial-gradient(26% 30% at 82% 30%,rgba(255,120,200,.22),transparent 70%),
+    radial-gradient(30% 34% at 60% 82%,rgba(90,220,255,.22),transparent 70%),
+    radial-gradient(24% 28% at 25% 85%,rgba(255,255,255,.12),transparent 70%);
+  filter:blur(40px);animation:lg-drift 26s ease-in-out infinite alternate}
+@keyframes lg-drift{50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-3%,4%,0) rotate(-6deg) scale(1.04)}}
+
+/* les sections laissent voir le fond */
+.sec--alt,.sec--form,.sec--contact,.ticker,.pv,.footer{background:transparent}
+.sec--alt{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.hero__shade{background:linear-gradient(180deg,rgba(3,3,5,.45) 0%,rgba(3,3,5,.15) 40%,rgba(3,3,5,.55) 80%,rgba(3,3,5,0) 100%)}
+
+/* ---------- Le matériau verre ---------- */
+.glass,.card,.brands__item,.zone__map,.dlg,.ticker,.map__panel,.footer{
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06));
+  border:1px solid var(--lg-edge);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
+  box-shadow:var(--lg-shine),var(--lg-drop)}
+.card,.glass,.brands__item,.zone__map{position:relative}
+/* reflet spéculaire en haut à gauche */
+.card::before,.glass::before,.brands__item::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08));
+  mix-blend-mode:screen}
+.card:hover,.card:focus-within{border-color:rgba(255,255,255,.45);box-shadow:var(--lg-shine),0 24px 60px -18px rgba(140,160,255,.35)}
+.ticker{border-radius:0;border-inline:0}
+.footer{border-radius:var(--r) var(--r) 0 0;border-bottom:0}
+.map__panel{border-radius:0;border-inline:0;border-bottom:0;box-shadow:none}
+.dlg{background:rgba(20,20,26,.6)}
+
+/* ---------- Navigation : capsule flottante ---------- */
+.nav{top:max(.6rem,env(safe-area-inset-top));inset-inline:0;padding-top:0;border:0!important}
+.nav::before{display:none}
+.nav__in{width:min(1240px,100% - 1.2rem);padding:0 .5rem 0 1rem;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid var(--lg-edge);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shine),var(--lg-drop);
+  transition:background .3s}
+.nav.is-scrolled .nav__in,.nav.is-open .nav__in{background:rgba(20,20,28,.45)}
+.logo__img{height:44px}
+.burger{border-radius:999px;background:rgba(255,255,255,.1);border-color:var(--lg-edge);box-shadow:var(--lg-shine)}
+.nav__links{inset:calc(var(--nav-h) + 1.4rem) .6rem auto .6rem;max-height:calc(100svh - var(--nav-h) - 2.5rem);border-radius:28px;
+  background:rgba(20,20,28,.55);border:1px solid var(--lg-edge);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shine),var(--lg-drop)}
+.nav__links a:not(.btn){border-bottom-color:rgba(255,255,255,.08)}
+@media (min-width:1080px){
+  .nav__links{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-height:none;border-radius:0}
+  .nav__links a:not(.btn)::after{display:none}
+  .nav__links a:not(.btn){padding:.45rem .9rem;border-radius:999px;transition:background .25s,color .25s}
+  .nav__links a:not(.btn):hover,.nav__links a.is-active{background:rgba(255,255,255,.12);box-shadow:var(--lg-shine)}
+  .nav__links{gap:.2rem}
+}
+
+/* ---------- Boutons en verre ---------- */
+.btn{backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur)}
+.btn--glow{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.75));color:#000;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(0,0,0,.12),0 10px 30px -10px rgba(255,255,255,.6)}
+.btn--ghost{background:rgba(255,255,255,.1);border-color:var(--lg-edge);box-shadow:var(--lg-shine)}
+.btn--ghost:hover{background:rgba(255,255,255,.18)}
+.btn--wa{background:linear-gradient(180deg,rgba(60,230,130,.95),rgba(37,211,102,.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -10px rgba(37,211,102,.8)}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+
+/* ---------- Pastilles, puces, champs ---------- */
+.hero__kicker,.hero__pills li,.serv__list li,.cities li,.chip-f{
+  background:rgba(255,255,255,.09);border-color:var(--lg-edge);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shine)}
+.chip-f[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#000}
+input,select,textarea,.chip span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);
+  backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 4px rgba(150,170,255,.25)}
+.chip input:checked+span{background:rgba(255,255,255,.2);box-shadow:var(--lg-shine),0 0 24px -6px rgba(150,170,255,.7)}
+.form{border-radius:32px;box-shadow:var(--lg-shine),0 40px 120px -40px rgba(120,140,255,.45)}
+
+/* icônes en verre */
+.serv__icon,.contact__i:not(.contact__i--wa):not(.contact__i--ig):not(.contact__i--tt):not(.contact__i--fb){
+  background:rgba(255,255,255,.14);color:#fff;border:1px solid var(--lg-edge);box-shadow:var(--lg-shine)}
+.contact__i svg{color:#fff}
+
+/* ---------- Divers ---------- */
+.about__photo .media{border-radius:var(--r);box-shadow:var(--lg-shine),0 30px 80px -30px rgba(140,160,255,.45)}
+.about__badge{border-radius:20px}
+.g-item{border-radius:22px;border-color:var(--lg-edge);box-shadow:var(--lg-shine)}
+.brands__item{background:rgba(255,255,255,.06)}
+.lb{background:rgba(3,3,5,.6);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%)}
+.lb__x,.lb__nav,.map__zoom button,.dlg__x{background:rgba(255,255,255,.12);border-color:var(--lg-edge);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shine)}
+.step__n{background:rgba(255,255,255,.08);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shine)}
+.pv .pv-fill{fill:#08080c}
+.wa-float{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -6px rgba(37,211,102,.7)}
+
+/* navigateurs sans flou d'arrière-plan : fond plus opaque pour rester lisible */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.card,.brands__item,.zone__map,.nav__in,.nav__links,.footer{background:rgba(22,22,28,.92)}
+}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
