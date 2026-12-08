@@ -281,7 +281,7 @@
       .map(function (p) { return '<option value="' + p[1] + '">' + esc(p[0]) + "</option>"; }).join("");
     box.innerHTML = '<div class="map__stage" style="aspect-ratio:' + W + "/" + H + '">' +
       '<svg class="map" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Carte interactive de la Guadeloupe et de ses communes">' +
-      '<defs><linearGradient id="landg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#161616"/></linearGradient></defs>' + svg + "</svg>" +
+      '<defs><linearGradient id="landg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ececf0"/></linearGradient></defs>' + svg + "</svg>" +
       '<div class="map__zoom"><button type="button" data-z="in" aria-label="Zoom avant">+</button><button type="button" data-z="out" aria-label="Zoom arrière">−</button><button type="button" data-z="reset" aria-label="Recentrer la carte">⤾</button></div></div>' +
       '<div class="map__panel" id="mapPanel"><div class="map__info" aria-live="polite"><p class="map__t">Guadeloupe et alentours</p><p class="map__s">Touchez une commune pour l\'ajouter à votre demande.</p></div>' +
       '<label class="sr" for="mapPick">Choisir une commune dans la liste</label><select id="mapPick" class="map__pick"><option value="">Ou choisissez dans la liste…</option>' + opts + "</select></div>";
@@ -352,45 +352,6 @@
     var end = function () { drag = null; setTimeout(function () { moved = false; }, 0); };
     el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
     window.addEventListener("resize", apply); apply();
-  }
-
-  /* ------------------------------------------------------------
-     4. SCÈNE DU HERO (silhouettes DJ + public, SVG léger)
-     ------------------------------------------------------------ */
-  function renderStage() {
-    var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var f = "#040404", g = "";
-    for (var x = -10; x < 1460; x += 34 + rnd() * 16) {
-      var cx = x + rnd() * 14, cy = 372 + rnd() * 34, r = 14 + rnd() * 6;
-      if (Math.abs(cx - 720) < 200) continue;
-      if (rnd() > 0.45) {                         // bras levés
-        var dx = (rnd() - 0.5) * 34, top = cy - 46 - rnd() * 40;
-        g += '<path d="M' + (cx - 8) + ' ' + (cy + 20) + ' L' + (cx - 14 + dx) + ' ' + top + '" stroke="' + f + '" stroke-width="8" stroke-linecap="round" fill="none"/>';
-        if (rnd() > 0.5) g += '<path d="M' + (cx + 8) + ' ' + (cy + 20) + ' L' + (cx + 16 + dx) + ' ' + (top + 8) + '" stroke="' + f + '" stroke-width="8" stroke-linecap="round" fill="none"/>';
-      }
-      g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f + '"/><rect x="' + (cx - r - 6) + '" y="' + (cy + r - 4) + '" width="' + (2 * r + 12) + '" height="120" rx="18" fill="' + f + '"/>';
-    }
-    var rim = 'stroke="rgba(255,255,255,.4)" stroke-width="1.5"';
-    var dj =
-      '<ellipse cx="720" cy="250" rx="240" ry="150" fill="url(#glow)"/>' +
-      '<path d="M655 338 C655 292 682 268 720 262 C758 268 785 292 785 338 Z" fill="' + f + '" ' + rim + '/>' +
-      '<circle cx="720" cy="232" r="25" fill="' + f + '" ' + rim + '/>' +
-      '<path d="M692 232 C692 198 748 198 748 232" fill="none" stroke="' + f + '" stroke-width="7" ' + '/>' +
-      '<rect x="686" y="224" width="12" height="26" rx="6" fill="' + f + '"/><rect x="742" y="224" width="12" height="26" rx="6" fill="' + f + '"/>' +
-      '<path d="M660 320 L610 336 M780 320 L830 336" stroke="' + f + '" stroke-width="16" stroke-linecap="round"/>' +
-      '<rect x="560" y="332" width="320" height="16" rx="5" fill="#0d0d0d" ' + rim + '/>' +
-      '<ellipse cx="628" cy="330" rx="34" ry="7" fill="none" stroke="hsl(0 0% 80%)" stroke-width="2.5" class="dot"/>' +
-      '<ellipse cx="812" cy="330" rx="34" ry="7" fill="none" stroke="hsl(0 0% 95%)" stroke-width="2.5" class="dot" style="animation-delay:-1.2s"/>' +
-      '<rect x="580" y="348" width="280" height="80" fill="#060606"/>' +
-      '<rect x="592" y="362" width="256" height="4" rx="2" fill="url(#strip)"/>';
-    var leds = "";
-    for (var i = 0; i < 9; i++) leds += '<circle cx="' + (610 + i * 27) + '" cy="380" r="3" fill="hsl(0 0% ' + (55 + i * 5) + '%)" class="dot" style="animation-delay:-' + (i * 0.27) + 's"/>';
-    var spk = '<g fill="#060606" ' + rim + '><rect x="440" y="300" width="80" height="130" rx="8"/><rect x="920" y="300" width="80" height="130" rx="8"/></g>' +
-      '<g fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"><circle cx="480" cy="340" r="24"/><circle cx="480" cy="340" r="9"/><circle cx="960" cy="340" r="24"/><circle cx="960" cy="340" r="9"/></g>';
-    $("#heroStage").innerHTML =
-      '<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="strip"><stop offset="0" stop-color="#777777"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#777777"/></linearGradient></defs>' +
-      spk + dj + leds + g;
   }
 
   /* ------------------------------------------------------------
@@ -538,14 +499,15 @@
   }
 
   function initScroll() {
-    var nav = $("#nav"), layers = $$("[data-speed]"), hero = $("#accueil"), content = $(".hero__content"), ticking = false;
+    var nav = $("#nav"), content = $(".hero__content"), ticking = false;
     function frame() {
       ticking = false;
       var y = window.scrollY;
       nav.classList.toggle("is-scrolled", y > 20);
       if (reduce || y > window.innerHeight * 1.2) return;
-      layers.forEach(function (l) { l.style.transform = "translate3d(0," + (y * parseFloat(l.dataset.speed)).toFixed(1) + "px,0)"; });
-      content.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.75));
+      var k = Math.min(1, y / (window.innerHeight * 0.8));          // le titre s'efface doucement en défilant
+      content.style.opacity = 1 - k;
+      content.style.transform = "translate3d(0," + (y * 0.15).toFixed(1) + "px,0) scale(" + (1 - k * 0.04).toFixed(3) + ")";
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
     frame();
@@ -571,6 +533,30 @@
     } else run();
   }
 
+  /* Sections : fond blanc / gris clair en alternance (calculé après masquage des sections) */
+  function initTint() {
+    $$("main > section.sec").forEach(function (s, i) { s.classList.toggle("tint", i % 2 === 1); });
+  }
+
+  /* Apparition en fondu des blocs quand ils arrivent à l'écran */
+  function initReveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var els = $$(".sec__head, .about__text, .grid > *, .timeline, .form, .zone__text, .zone__map, .brands__item, .contact > li, .contact__cta, .sec__cta");
+    els.forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.setProperty("--rd", Math.min(i, 5) * 90 + "ms");                 // léger décalage dans les grilles
+      el.classList.add("reveal");
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el); el.classList.add("is-in");
+        setTimeout(function () { el.classList.remove("reveal", "is-in"); el.style.removeProperty("--rd"); }, 1600);   // rend la main aux effets de survol
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
   function initPrep() {
     var s = $("#prep");
     if (!s || reduce || !("IntersectionObserver" in window)) return;   // sans animation : scène finale affichée
@@ -593,7 +579,7 @@
       '<h2 id="privT">Politique de confidentialité</h2><p class="todo">Texte de base à faire valider avant publication.</p>' +
       "<h3>Données saisies dans le formulaire</h3><p>Les informations que vous saisissez (nom, téléphone, email, détails de l'événement) servent uniquement à rédiger votre message. Elles ne sont ni enregistrées ni envoyées à un serveur de ce site : le message s'ouvre dans WhatsApp sur votre appareil, et c'est vous qui décidez de l'envoyer.</p>" +
       "<h3>WhatsApp</h3><p>Une fois le message envoyé via WhatsApp, son traitement dépend de la politique de confidentialité de WhatsApp.</p>" +
-      "<h3>Cookies et polices</h3><p>Ce site ne dépose pas de cookies de suivi ni d'outil de mesure d'audience. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>" +
+      "<h3>Cookies et polices</h3><p>Ce site ne dépose pas de cookies de suivi ni d'outil de mesure d'audience. Il utilise les polices déjà installées sur votre appareil : aucune police n'est chargée depuis un service externe.</p>" +
       "<h3>Vos droits</h3><p>Pour toute demande relative à vos données (accès, rectification, suppression), écrivez à " + mail + ".</p>";
     $$("[data-dialog]").forEach(function (b) { b.onclick = function () { var d = $("#" + b.dataset.dialog); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }; });
     $$(".dlg").forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
@@ -602,7 +588,7 @@
   /* ------------------------------------------------------------
      8. DÉMARRAGE
      ------------------------------------------------------------ */
-  renderStatic(); renderStage();
+  renderStatic();
   if (CFG.showServices === false) {                    // prestations masquées : section, liens et bouton du hero
     $("#prestations").remove();
     $$('a[href="#prestations"]').forEach(function (a) { (a.closest("li") || a).remove(); });
@@ -616,5 +602,5 @@
     $$('a[href="#galerie"]').forEach(function (a) { (a.closest("li") || a).remove(); });
   } else renderGallery();
   hydrateMedia(document);
-  initForm(); initNav(); initScroll(); initTimeline(); initPrep(); initDialogs();
+  initTint(); initForm(); initNav(); initScroll(); initTimeline(); initPrep(); initDialogs(); initReveal();
 })(typeof window !== "undefined" ? window : globalThis);
