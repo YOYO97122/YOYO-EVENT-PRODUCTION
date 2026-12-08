@@ -158,7 +158,14 @@
     /* bandeau */
     var words = ["DJ", "Sonorisation", "Éclairage", "Événementiel", CFG.city];
     var group = words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
-    $("#ticker").innerHTML = group + group + group + group;
+    if ($("#ticker")) $("#ticker").innerHTML = group + group + group + group;
+
+    /* liens téléphone (menu, encadré du formulaire) */
+    $$(".js-tel").forEach(function (a) {
+      a.href = "tel:" + CFG.phoneTel;
+      var t = $(".js-tel-t", a); if (t) t.textContent = CFG.phoneDisplay;
+      a.setAttribute("aria-label", "Appeler le " + CFG.phoneDisplay);
+    });
 
     /* services */
     $("#servGrid").innerHTML = CFG.services.map(function (s) {
@@ -535,13 +542,13 @@
 
   /* Sections : fond blanc / gris clair en alternance (calculé après masquage des sections) */
   function initTint() {
-    $$("main > section.sec").forEach(function (s, i) { s.classList.toggle("tint", i % 2 === 1); });
+    $$("main > section.sec:not(.sec--dark)").forEach(function (s, i) { s.classList.toggle("tint", i % 2 === 1); });
   }
 
   /* Apparition en fondu des blocs quand ils arrivent à l'écran */
   function initReveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
-    var els = $$(".sec__head, .about__text, .grid > *, .timeline, .form, .zone__text, .zone__map, .brands__item, .contact > li, .contact__cta, .sec__cta");
+    var els = $$(".sec__head, .about__intro, .about__more, .grid > *, .timeline, .form, .aside__steps, .aside__direct, .zone__text, .zone__map, .brands__item, .contact > li, .contact__cta, .sec__cta, .proofs__list > li");
     els.forEach(function (el) {
       var i = Array.prototype.indexOf.call(el.parentElement.children, el);
       el.style.setProperty("--rd", Math.min(i, 5) * 90 + "ms");                 // léger décalage dans les grilles
