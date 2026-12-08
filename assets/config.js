@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
   city: "Guadeloupe",
   zoneText: "Guadeloupe et alentours",
   citiesServed: [],                         // ex : ["Pointe-à-Pitre", "Le Gosier"] — laissez vide tant que non confirmé
-  siteUrl: "https://www.example.com",       // [À COMPLÉTER] votre vrai nom de domaine
+  siteUrl: "https://yoyo-event-production.vercel.app",       // adresse du site en ligne
 
   /* ---------- CONTACT ---------- */
   phoneDisplay: "06 90 06 55 77",
