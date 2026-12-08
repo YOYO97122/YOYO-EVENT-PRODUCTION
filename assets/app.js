@@ -577,7 +577,7 @@
   function initDialogs() {
     var L = CFG.legal, mail = esc(CFG.email);
     $("#legalBody").innerHTML =
-      '<h2 id="legalT">Mentions légales</h2><p class="todo">[À COMPLÉTER] Renseignez ces informations dans assets/config.js (section legal).</p>' +
+      '<h2 id="legalT">Mentions légales</h2>' +
       "<h3>Éditeur du site</h3><p>" + esc(CFG.name) + "<br>" + esc(L.owner) + "<br>" + esc(L.status) + "<br>SIRET : " + esc(L.siret) + "<br>Adresse : " + esc(L.address) + "</p>" +
       "<h3>Contact</h3><p>Téléphone : " + esc(CFG.phoneDisplay) + "<br>Email : " + mail + "</p>" +
       "<h3>Hébergement</h3><p>" + esc(L.host) + "</p>" +

@@ -128,10 +128,10 @@ window.SITE_CONFIG = {
 
   /* ---------- LÉGAL (à compléter) ---------- */
   legal: {
-    owner: "[À COMPLÉTER — nom / raison sociale]",
-    status: "[À COMPLÉTER — statut, ex : micro-entreprise]",
-    siret: "[À COMPLÉTER — n° SIRET]",
-    address: "[À COMPLÉTER — adresse]",
-    host: "[À COMPLÉTER — hébergeur du site]"
+    owner: "Peggy GASTIN MARTOL",
+    status: "Micro-entreprise",
+    siret: "107 165 177 00018",
+    address: "55 résidence Emmanuel Condo, 97122 Baie-Mahault, Guadeloupe",
+    host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com"
   }
 };
