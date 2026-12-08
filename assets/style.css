@@ -405,6 +405,7 @@ input[type=date],input[type=time]{min-width:0;color-scheme:light}
 .dlg h2{font-size:1.75rem;font-weight:700;letter-spacing:-.025em;margin-bottom:1rem}
 .dlg h3{font-size:1.05rem;font-weight:600;margin:1.4rem 0 .3rem}
 .dlg p{color:var(--mute);font-size:15px}
+.dlg .upd{font-size:13px;margin-top:-.6rem}
 .dlg__x{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:0;background:var(--gray);color:var(--mute);cursor:pointer}
 .dlg__x:hover{background:#e8e8ed}
 
